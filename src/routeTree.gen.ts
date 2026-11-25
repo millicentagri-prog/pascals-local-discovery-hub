@@ -9,20 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as FastFoodRouteImport } from './routes/fast-food'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as RetailRouteImport } from './routes/retail'
+import { Route as FastFoodBrandRouteImport } from './routes/fast-food_.$brand'
+import { Route as RetailStoreRouteImport } from './routes/retail_.$store'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FastFoodRoute = FastFoodRouteImport.update({
@@ -40,59 +42,99 @@ const RetailRoute = RetailRouteImport.update({
   path: '/retail',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FastFoodBrandRoute = FastFoodBrandRouteImport.update({
+  id: '/fast-food_/$brand',
+  path: '/fast-food/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetailStoreRoute = RetailStoreRouteImport.update({
+  id: '/retail_/$store',
+  path: '/retail/$store',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/fast-food': typeof FastFoodRoute
   '/qr': typeof QrRoute
   '/retail': typeof RetailRoute
+  '/fast-food/$brand': typeof FastFoodBrandRoute
+  '/retail/$store': typeof RetailStoreRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/fast-food': typeof FastFoodRoute
   '/qr': typeof QrRoute
   '/retail': typeof RetailRoute
+  '/fast-food/$brand': typeof FastFoodBrandRoute
+  '/retail/$store': typeof RetailStoreRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/fast-food': typeof FastFoodRoute
   '/qr': typeof QrRoute
   '/retail': typeof RetailRoute
+  '/fast-food_/$brand': typeof FastFoodBrandRoute
+  '/retail_/$store': typeof RetailStoreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/fast-food' | '/qr' | '/retail'
+  fullPaths:
+    | '/about'
+    | '/app'
+    | '/fast-food'
+    | '/qr'
+    | '/retail'
+    | '/fast-food/$brand'
+    | '/retail/$store'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/fast-food' | '/qr' | '/retail'
-  id: '__root__' | '/' | '/about' | '/fast-food' | '/qr' | '/retail'
+  to:
+    | '/about'
+    | '/app'
+    | '/fast-food'
+    | '/qr'
+    | '/retail'
+    | '/fast-food/$brand'
+    | '/retail/$store'
+  id:
+    | '__root__'
+    | '/about'
+    | '/app'
+    | '/fast-food'
+    | '/qr'
+    | '/retail'
+    | '/fast-food_/$brand'
+    | '/retail_/$store'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRoute
   FastFoodRoute: typeof FastFoodRoute
   QrRoute: typeof QrRoute
   RetailRoute: typeof RetailRoute
+  FastFoodBrandRoute: typeof FastFoodBrandRoute
+  RetailStoreRoute: typeof RetailStoreRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fast-food': {
@@ -116,15 +158,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fast-food_/$brand': {
+      id: '/fast-food_/$brand'
+      path: '/fast-food/$brand'
+      fullPath: '/fast-food/$brand'
+      preLoaderRoute: typeof FastFoodBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retail_/$store': {
+      id: '/retail_/$store'
+      path: '/retail/$store'
+      fullPath: '/retail/$store'
+      preLoaderRoute: typeof RetailStoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AppRoute: AppRoute,
   FastFoodRoute: FastFoodRoute,
   QrRoute: QrRoute,
   RetailRoute: RetailRoute,
+  FastFoodBrandRoute: FastFoodBrandRoute,
+  RetailStoreRoute: RetailStoreRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

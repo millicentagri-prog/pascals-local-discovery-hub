@@ -4,7 +4,7 @@ import logo from "@/assets/pascals-tech-logo.jpg.asset.json";
 import { AppShell } from "@/components/AppShell";
 import { useLang } from "@/components/LanguageProvider";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
       { title: "Pascals Tech AI Assistant — Welcome" },
