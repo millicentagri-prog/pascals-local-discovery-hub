@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- AI assistant calls go through one server function (src/lib/assistant.functions.ts) using @lovable.dev/ai-gateway; keeps prompts and keys server-side.
+- UI translations live in src/lib/i18n.ts keyed by language code, with the selected language held in LanguageProvider; AI replies follow that language.
