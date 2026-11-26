@@ -1,4 +1,4 @@
-
+# Pascals Local Discovery Hub
 
 Create a QR code and App for Pascals Tech project. Usable prototype for a presentation. The App must display the following: Logo (image attached). Welcome note and a brief information about Pascals Tech. 3 buttons, first being "About", "Retail" and "Fast Food Restaurant". The app must have a voice assistant, chat board and location accessibility (GPS) and be accessible in all South African languages.
 
