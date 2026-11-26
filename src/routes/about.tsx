@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
   component: Page,
 });
 
-const items = [["Our mission", "Fast, accurate, friendly help for every South African customer."], ["The problem", "Long waits, busy staff and limited language support frustrate customers."], ["Our solution", "An AI assistant with chat, voice and GPS store finder in 11 languages."], ["Our team", "Londiwe Gavu, Nobukho Mbalane, Sisipho Maxhwele, Cwenga Millicent Maqekeza, Atabonga Mbatula."]];
+const items = [["Our mission", "Fast, accurate, friendly help for every South African customer."], ["The problem", "Long waits, busy staff and limited language support frustrate customers."], ["Our solution", "An AI assistant with chat, voice and GPS store finder in 11 spoken languages."], ["Our team", "Londiwe Gavu, Nobukho Mbalane, Sisipho Maxhwele, Cwenga Millicent Maqekeza, Ayabonga Mbatula."]];
 
 function Page() {
   const { t } = useLang();

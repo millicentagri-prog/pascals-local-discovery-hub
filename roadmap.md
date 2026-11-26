@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Remove home QR icon and correct Ayabonga's name
+- [ ] Languages menu and complete page translations
+- [ ] Cross-browser recorded voice input and multilingual audio replies
+- [ ] Verify language and voice flows
 - [x] App: logo, welcome, 3 buttons, chat, voice, GPS, 11 languages
 - [x] QR code screen shows first; scanning opens the app
 - [x] About button next to Language button on home

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowLeft, Globe, QrCode } from "lucide-react";
+import { ArrowLeft, Globe } from "lucide-react";
 import logo from "@/assets/pascals-tech-logo.jpg.asset.json";
 import { LANGUAGES, type LangCode } from "@/lib/i18n";
 import { useLang } from "./LanguageProvider";
@@ -23,13 +23,11 @@ export function AppShell({ children, topic, showBack = true }: { children: React
         )}
         <div className="flex items-center gap-2">
           <Link to="/about" className="flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold text-primary">{t.about}</Link>
-          <Link to="/" aria-label="Show QR code" className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-primary">
-            <QrCode className="size-5" />
-          </Link>
           <label className="flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-3 text-sm">
             <Globe className="size-4 text-primary" aria-hidden />
-            <span className="sr-only">{t.language}</span>
-            <select value={lang} onChange={(e) => setLang(e.target.value as LangCode)} className="bg-transparent outline-none">
+            <span>{t.language}</span>
+            <select aria-label={t.language} value="" onChange={(e) => setLang(e.target.value as LangCode)} className="w-5 bg-transparent outline-none">
+              <option value="" disabled>{t.language}</option>
               {LANGUAGES.map((l) => <option key={l.code} value={l.code} className="bg-card">{l.name}</option>)}
             </select>
           </label>
