@@ -1,13 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import { useLang } from "./LanguageProvider";
 import type { Store } from "@/lib/stores";
 
 export function StoreList({ stores, kind }: { stores: Store[]; kind: "retail" | "fast-food" }) {
+  const { tr } = useLang();
   const groups = [...new Set(stores.map((s) => s.category))];
   return (
     <div className="flex flex-col gap-5">
       {groups.map((g) => (
         <section key={g}>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{g}</h2>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{tr(g)}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {stores.filter((s) => s.category === g).map((s) => (
               <li key={s.slug}>

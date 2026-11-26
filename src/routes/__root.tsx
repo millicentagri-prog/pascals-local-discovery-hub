@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Pascals Tech AI Assistant" },
       { name: "description", content: "AI customer-service assistant for South African retail and fast food." },
-      { name: "author", content: "Pascals Tech" },
+      { name: "author", content: "Pascals Tech AI Assistant" },
       { property: "og:title", content: "Pascals Tech AI Assistant" },
       { property: "og:description", content: "AI customer-service assistant for South African retail and fast food." },
       { property: "og:type", content: "website" },

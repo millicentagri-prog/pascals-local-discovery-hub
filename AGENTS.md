@@ -29,5 +29,6 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- AI assistant calls go through one server function (src/lib/assistant.functions.ts) using @lovable.dev/ai-gateway; keeps prompts and keys server-side.
-- UI translations live in src/lib/i18n.ts keyed by language code, with the selected language held in LanguageProvider; AI replies follow that language.
+- All assistant text, transcription, and speech calls share src/lib/assistant.functions.ts and the AI gateway; one server boundary keeps prompts and credentials private.
+- Resolve UI translations through src/lib/i18n.ts and its source-controlled phrase catalog; LanguageProvider owns the selection so every page updates together.
+- Record voice with MediaRecorder and upload to the server for transcription and speech; browser speech-recognition availability must not control voice access.
