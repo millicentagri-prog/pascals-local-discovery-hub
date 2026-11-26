@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Rename displayed app to Pascals Tech AI Assistant; preserve logo
 - [ ] Remove home QR icon and correct Ayabonga's name
 - [ ] Languages menu and complete page translations
 - [ ] Cross-browser recorded voice input and multilingual audio replies
